@@ -10,7 +10,7 @@
     "check": "tsc --noEmit && npm test && npm run build"
   },
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "keywords": [
     "home-assistant",
     "lovelace",
