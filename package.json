@@ -32,10 +32,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HPaulson/dynamic-entity-card.git"
+    "url": "git+https://github.com/HPaulson/ha-dynamic-entity-card.git"
   },
   "bugs": {
-    "url": "https://github.com/HPaulson/dynamic-entity-card/issues"
+    "url": "https://github.com/HPaulson/ha-dynamic-entity-card/issues"
   },
-  "homepage": "https://github.com/HPaulson/dynamic-entity-card#readme"
+  "homepage": "https://github.com/HPaulson/ha-dynamic-entity-card#readme"
 }

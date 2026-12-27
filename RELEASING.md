@@ -13,4 +13,4 @@ Suggested repository description
 
 > Home Assistant dashboard card for composed, templated entity summaries with pictures, styled rows and status ribbons.
 
-The public repository is [HPaulson/dynamic-entity-card](https://github.com/HPaulson/dynamic-entity-card).
+The public repository is [HPaulson/ha-dynamic-entity-card](https://github.com/HPaulson/ha-dynamic-entity-card).
