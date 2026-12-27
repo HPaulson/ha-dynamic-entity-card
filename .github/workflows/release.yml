@@ -41,7 +41,7 @@ jobs:
           npm ci
           npm run check
           cp dist/dynamic-entity-card.js "$RUNNER_TEMP/dynamic-entity-card.js"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-asset
           path: ${{ runner.temp }}/dynamic-entity-card.js
