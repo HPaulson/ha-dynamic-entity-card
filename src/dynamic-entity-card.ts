@@ -14,7 +14,7 @@ import { getCardBackground } from "./rendering/card-renderer";
 
 declare global {
   interface Window {
-    customCards: Array<{ type: string; name: string; description: string }>;
+    customCards: Array<{ type: string; name: string; description: string; preview?: boolean }>;
   }
 }
 
@@ -34,8 +34,20 @@ export class DynamicEntityCard extends LitElement {
     return document.createElement("dynamic-entity-card-editor");
   }
 
-  static getStubConfig() {
-    return { entity: "" };
+  static getStubConfig(hass?: { states?: Record<string, { state: string }> }, entities: string[] = [], fallback: string[] = []) {
+    const available = [...entities, ...fallback].filter(id =>
+      hass?.states?.[id] && !["unknown", "unavailable"].includes(hass.states[id].state));
+    const entity = ["person.", "light.", "sensor."].map(prefix =>
+      available.find(id => id.startsWith(prefix))).find(Boolean) || available[0];
+    if (entity) return { layout: "modern", entity };
+    // Keep the picker useful when there are no available entities.
+    return {
+      layout: "modern",
+      name: "Living room",
+      icon: "mdi:home-thermometer",
+      content_items: [{ text: "Comfort at home" }],
+      ticker: { text: "Comfortable", icon: "mdi:check-circle", background_color: "#286447", text_color: "#ffffff" }
+    };
   }
 
   getCardSize() {
@@ -206,5 +218,9 @@ if (!window.customCards.some(card => card.type === "dynamic-entity-card")) {
     type: "dynamic-entity-card",
     name: "Dynamic Entity Card",
     description: "A customizable entity card with conditional styling, layouts and status ribbons",
+    preview: true,
   });
 }
+
+const registeredCard = window.customCards.find(card => card.type === "dynamic-entity-card");
+if (registeredCard) registeredCard.preview = true;
