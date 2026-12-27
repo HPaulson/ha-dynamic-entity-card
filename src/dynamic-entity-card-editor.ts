@@ -320,7 +320,7 @@ export class DynamicEntityCardEditor extends LitElement {
       </details>
       ${this.tickerSection()}
       ${this.actionSection()}
-      <p>Colors, text and many style values accept HA Jinja. Advanced condition lists and legacy settings are preserved when editing. Use the YAML editor for those fields.</p>
+      <p>Colors, text and many style values accept HA Jinja. Use the YAML editor for advanced condition lists and settings not shown here.</p>
     `;
   }
 

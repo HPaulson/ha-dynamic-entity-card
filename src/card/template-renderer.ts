@@ -19,7 +19,7 @@ export class TemplateRenderer {
   stop() {
     this.generation++;
     for (const unsubscribe of this.subscriptions.splice(0)) {
-      try { unsubscribe(); } catch (error) { console.warn("[ha-person-card] Unsubscribe failed", error); }
+      try { unsubscribe(); } catch (error) { console.warn("[dynamic-entity-card] Unsubscribe failed", error); }
     }
     this.cache.clear();
   }
@@ -67,10 +67,10 @@ export class TemplateRenderer {
         connection.subscribeMessage(event => update(event?.result), message).then(unsubscribe => {
           if (generation !== this.generation) unsubscribe();
           else this.subscriptions.push(unsubscribe);
-        }).catch(error => console.warn("[ha-person-card] Template subscription failed", error));
+        }).catch(error => console.warn("[dynamic-entity-card] Template subscription failed", error));
       } else if (connection.sendMessagePromise) {
         connection.sendMessagePromise(message).then(result => update(result?.result ?? result))
-          .catch(error => console.warn("[ha-person-card] Template rendering failed", error));
+          .catch(error => console.warn("[dynamic-entity-card] Template rendering failed", error));
       }
     }
   }
