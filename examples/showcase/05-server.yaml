@@ -1,0 +1,65 @@
+type: custom:dynamic-entity-card
+layout: compact
+entity: sensor.server_status
+background_color: "#1b1733"
+default:
+  font_family: monospace
+  text_color: "#d8caff"
+content_items:
+  - text: NODE / ALPHA
+    icon: mdi:server
+    icon_color: "#bd9cff"
+    text_color: "#bd9cff"
+    font_size: 10pt
+    bold: true
+  - entity: sensor.server_status
+    format: true
+    font_size: 22pt
+    bold: true
+    text_color: "#aaa3bd"
+    text_color_conditions:
+      - equals: online
+        color: "#6ef0bf"
+      - equals: offline
+        color: "#ff6b91"
+    background_color: "#292247"
+    icon:
+      template: >-
+        {{ 'mdi:check-circle' if is_state('sensor.server_status', 'online') else 'mdi:alert-circle' }}
+      icon_color_conditions:
+        - entity: sensor.server_status
+          equals: online
+          color: "#6ef0bf"
+        - entity: sensor.server_status
+          equals: offline
+          color: "#ff6b91"
+  - entity: sensor.server_cpu
+    type: percentage
+    icon: mdi:chip
+    font_size: 11pt
+    text_color_conditions:
+      - above: 80
+        color: "#ff6b91"
+      - below: 40
+        color: "#6ef0bf"
+ticker:
+  text: Maintenance window active
+  condition_entity: binary_sensor.server_maintenance
+  condition_state: "on"
+  icon: mdi:alert
+  background_color: "#773451"
+  text_color: "#ffd4e3"
+  text_color_conditions:
+    - entity: sensor.server_status
+      equals: offline
+      color: "#ffffff"
+  background_color_conditions:
+    - entity: sensor.server_status
+      equals: offline
+      color: "#a32746"
+  font_size_conditions:
+    - entity: sensor.server_cpu
+      above: 80
+      font_size: 14pt
+  bold: true
+  font_family: monospace

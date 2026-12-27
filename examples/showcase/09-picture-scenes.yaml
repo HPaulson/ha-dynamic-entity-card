@@ -1,0 +1,33 @@
+type: custom:dynamic-entity-card
+layout: hero
+entity: sun.sun
+background_color: "#202a42"
+picture:
+  src: /local/card-studio-scene-day.svg
+  picture_conditions:
+    - entity: sun.sun
+      equals: below_horizon
+      src: /local/card-studio-scene-night.svg
+content_items:
+  - text: SOLAR SCENES
+    font_family: monospace
+    font_size: 10pt
+    bold: true
+    text_color: "#a9d7ff"
+  - text: Nightfall
+    font_family: Georgia, serif
+    font_size: 22pt
+    bold: true
+    text_color: "#e4ddff"
+    condition_entity: sun.sun
+    condition_state: below_horizon
+  - text: Daylight
+    font_family: Georgia, serif
+    font_size: 22pt
+    bold: true
+    text_color: "#ffe4a4"
+    condition_entity: sun.sun
+    condition_state: above_horizon
+  - text: Picture changes with the sun
+    italic: true
+    text_color: "#bdcbe2"

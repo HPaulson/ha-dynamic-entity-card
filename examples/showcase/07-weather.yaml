@@ -1,0 +1,49 @@
+type: custom:dynamic-entity-card
+layout: classic
+entity: weather.home
+background_color: "#193450"
+background_color_conditions:
+  - equals: sunny
+    color: "#70451e"
+  - equals: rainy
+    color: "#263650"
+  - equals: snowy
+    color: "#344c68"
+default:
+  text_color: "#f0f6ff"
+content_items:
+  - text: ATMOSPHERE
+    font_family: monospace
+    font_size: 10pt
+    text_color: "#b8dfff"
+    bold: true
+  - template: "{{ state_attr('weather.home', 'temperature') }}°"
+    entity: weather.home
+    attribute: temperature
+    font_size: 32pt
+    font_family: Georgia, serif
+    bold: true
+    icon:
+      template: >-
+        {{ 'mdi:weather-sunny' if is_state('weather.home', 'sunny')
+           else 'mdi:weather-rainy' if is_state('weather.home', 'rainy')
+           else 'mdi:weather-cloudy' }}
+      icon_color: "#a8d8ff"
+      icon_color_conditions:
+        - entity: weather.home
+          equals: sunny
+          color: "#ffd278"
+  - entity: weather.home
+    format: true
+    italic: true
+    align: right
+    font_size: 13pt
+    text_color: "#c4dfff"
+ticker:
+  text: Rain expected
+  condition_entity: weather.home
+  condition_state: rainy
+  icon: mdi:umbrella
+  background_color: "#315c88"
+  text_color: "#e0f1ff"
+  bold: true

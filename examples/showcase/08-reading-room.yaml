@@ -1,0 +1,58 @@
+type: custom:dynamic-entity-card
+layout: centered
+entity: sensor.reading_mode
+background_color: "#292036"
+background_color_conditions:
+  - equals: evening
+    color: "#3b2541"
+default:
+  align: center
+  font_family: Georgia, serif
+  text_color: "#f3dfe9"
+content_items:
+  - text: READING ROOM
+    font_family: monospace
+    font_size: 10pt
+    bold: true
+    text_color: "#d5a8ef"
+  - text: Evening pages
+    font_size: 20pt
+    italic: true
+    align: center
+    background_color: "#543557"
+    text_color: "#ffe2ba"
+    condition_entity: sensor.reading_mode
+    condition_state: evening
+  - text: Daytime reading
+    font_size: 18pt
+    align: center
+    condition_entity: sensor.reading_mode
+    condition_not_state: evening
+  - entity: sensor.reading_minutes
+    type: number
+    icon: mdi:book-open-page-variant
+    font_size: 12pt
+    align_conditions:
+      - entity: sensor.reading_mode
+        equals: evening
+        align: right
+    bold_conditions:
+      - above: 30
+        bold: true
+    italic_conditions:
+      - below: 10
+        italic: true
+    font_size_conditions:
+      - above: 30
+        font_size: 16pt
+    text_color_conditions:
+      - above: 30
+        color: "#ffd28a"
+ticker:
+  text: Quiet hours
+  condition_template: "{{ is_state('sensor.reading_mode', 'evening') }}"
+  icon: mdi:moon-waning-crescent
+  background_color: "#56325e"
+  text_color: "#f4c7ff"
+  font_family: Georgia, serif
+  italic: true

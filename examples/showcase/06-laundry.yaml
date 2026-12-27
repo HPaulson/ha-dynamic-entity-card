@@ -1,0 +1,36 @@
+type: custom:dynamic-entity-card
+layout: classic
+entity: sensor.washer_status
+background_color: "#e8e1f7"
+default:
+  text_color: "#382454"
+  icon_color: "#7046a1"
+content_items:
+  - text: LAUNDRY ROOM
+    icon: mdi:washing-machine
+    font_family: monospace
+    font_size: 10pt
+    bold: true
+    text_color: "#7046a1"
+  - entity: sensor.washer_status
+    format: true
+    font_family: Georgia, serif
+    font_size: 22pt
+    bold: true
+    align: center
+    background_color: "#d9caef"
+  - template: "{{ states('sensor.laundry_remaining') }} min remaining"
+    icon: mdi:timer-outline
+    font_size: 12pt
+    italic: true
+    text_color: "#513278"
+    align: right
+ticker:
+  text: Laundry is ready to unload
+  condition_entity: binary_sensor.laundry_finished
+  condition_state: "on"
+  icon: mdi:check-decagram
+  background_color: "#59388a"
+  text_color: "#ffffff"
+  font_size: 11pt
+  bold: true

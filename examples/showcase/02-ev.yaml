@@ -1,0 +1,43 @@
+type: custom:dynamic-entity-card
+layout: centered
+entity: sensor.ev_battery
+background_color: "#111e35"
+default:
+  align: center
+  font_family: monospace
+  text_color: "#c8d9f5"
+  icon_color: "#6bbcff"
+content_items:
+  - text: EV / DRIVE CONSOLE
+    icon: mdi:car-electric
+    font_size: 10pt
+    bold: true
+    text_color: "#6bbcff"
+  - entity: sensor.ev_battery
+    type: percentage
+    font_size: 28pt
+    bold: true
+    text_color: "#69e6b2"
+    text_color_conditions:
+      - below: 20
+        color: "#ff6978"
+      - below: 40
+        color: "#ffcd70"
+    font_size_conditions:
+      - below: 20
+        font_size: 26pt
+  - template: "{{ states('sensor.ev_range') }} km range"
+    icon: mdi:map-marker-distance
+    background_color: "#20324d"
+    font_size: 11pt
+ticker:
+  text: Charging session in progress
+  condition_entity: binary_sensor.ev_charging
+  condition_state: "on"
+  icon: mdi:ev-station
+  background_color: "#174f67"
+  text_color: "#9ceaff"
+  bold: true
+  font_family: monospace
+  speed: 45
+  direction: right

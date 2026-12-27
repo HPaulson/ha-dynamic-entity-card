@@ -1,0 +1,130 @@
+DynamicEntityCardConfig:
+  entity: sun.sun
+  picture: /local/day.svg
+  picture_background: navy
+  picture_background_conditions: [{ entity: sun.sun, color: navy }]
+  background_color: navy
+  background_color_conditions: [{ entity: sun.sun, color: navy }]
+  card_background: navy
+  card_background_conditions: [{ entity: sun.sun, color: navy }]
+  border: { width: 64, thickness: 2, color: gold }
+  border_color: gold
+  card_size: square
+  layout: modern
+  show_state: true
+  name: Observatory
+  icon: mdi:weather-sunny
+  default: { font_size: 14 }
+  content_items: [{ text: Observatory }]
+  ticker: { text: Observatory report }
+  tap_action: { action: more-info }
+PictureConfig:
+  template: "{{ '/local/day.svg' }}"
+  src: /local/day.svg
+  entity: sun.sun
+  attribute: entity_picture
+  background_color: navy
+  background_color_conditions: [{ entity: sun.sun, color: navy }]
+  size: 64
+  border_width: 2
+  border_color: gold
+  border_color_conditions: [{ entity: sun.sun, color: gold }]
+  picture_conditions: [{ entity: sun.sun, src: /local/night.svg }]
+BorderConfig:
+  width: 64
+  thickness: 2
+  entity: sun.sun
+  color: gold
+  color_conditions: [{ entity: sun.sun, color: gold }]
+DefaultConfig:
+  entity: sun.sun
+  align: center
+  align_conditions: [{ entity: sun.sun, align: center }]
+  bold: true
+  bold_conditions: [{ entity: sun.sun, bold: true }]
+  italic: true
+  italic_conditions: [{ entity: sun.sun, italic: true }]
+  font_family: Georgia
+  font_size: 14
+  font_size_conditions: [{ entity: sun.sun, font_size: 16 }]
+  text_color: gold
+  text_color_conditions: [{ entity: sun.sun, color: gold }]
+  background_color: navy
+  background_color_conditions: [{ entity: sun.sun, color: navy }]
+  icon_color: gold
+  icon_color_conditions: [{ entity: sun.sun, color: gold }]
+IconConfig:
+  value: mdi:weather-sunny
+  name: mdi:weather-night
+  template: "{{ 'mdi:weather-sunny' }}"
+  icon_color: gold
+  icon_color_conditions: [{ entity: sun.sun, color: gold }]
+ContentItem:
+  text: Observatory
+  template: "{{ 'Observatory' }}"
+  entity: sun.sun
+  attribute: elevation
+  icon: mdi:weather-sunny
+  icon_color: gold
+  icon_color_conditions: [{ entity: sun.sun, color: gold }]
+  background_color: navy
+  background_color_conditions: [{ entity: sun.sun, color: navy }]
+  type: number
+  format: true
+  align: center
+  align_conditions: [{ entity: sun.sun, align: center }]
+  bold: true
+  bold_conditions: [{ entity: sun.sun, bold: true }]
+  italic: true
+  italic_conditions: [{ entity: sun.sun, italic: true }]
+  font_family: Georgia
+  font_size: 14
+  font_size_conditions: [{ entity: sun.sun, font_size: 16 }]
+  text_color: gold
+  text_color_conditions: [{ entity: sun.sun, color: gold }]
+TickerConfig:
+  text: Observatory report
+  template: "{{ 'Observatory report' }}"
+  entity: sun.sun
+  attribute: elevation
+  icon: mdi:weather-sunny
+  icon_color: gold
+  icon_color_conditions: [{ entity: sun.sun, color: gold }]
+  bold: true
+  bold_conditions: [{ entity: sun.sun, bold: true }]
+  italic: true
+  italic_conditions: [{ entity: sun.sun, italic: true }]
+  font_family: monospace
+  font_size: 14
+  font_size_conditions: [{ entity: sun.sun, font_size: 16 }]
+  text_color: gold
+  text_color_conditions: [{ entity: sun.sun, color: gold }]
+  background_color: navy
+  background_color_conditions: [{ entity: sun.sun, color: navy }]
+  speed: 50
+  direction: right
+CardActionConfig:
+  action: perform-action
+  entity: sun.sun
+  navigation_path: /lovelace
+  url_path: https://example.com
+  perform_action: light.turn_on
+  service: light.turn_off
+  data: { brightness: 100 }
+  service_data: { brightness: 100 }
+  target: { entity_id: light.example }
+BaseConditional:
+  visibility: [{ condition: state, entity_id: sun.sun, state: above_horizon }]
+  condition_entity: sun.sun
+  condition_attribute: elevation
+  condition_state: "10"
+  condition_not_state: unavailable
+  condition_above: 0
+  condition_below: 90
+  condition_template: "{{ true }}"
+ColorCondition: { color: gold, above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }
+BoldCondition: { bold: true, above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }
+ItalicCondition: { italic: true, above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }
+AlignCondition: { align: center, above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }
+FontSizeCondition: { font_size: 16, above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }
+PictureCondition: { src: /local/day.svg, template: "{{ '/local/day.svg' }}", above: 0, below: 90, equals: 10, entity: sun.sun, attribute: elevation }

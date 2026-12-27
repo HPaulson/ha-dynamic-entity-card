@@ -1,0 +1,41 @@
+{
+  "name": "dynamic-entity-card",
+  "version": "1.0.0",
+  "main": "dist/dynamic-entity-card.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "rollup -c rollup.config.mjs -w",
+    "dev": "ROLLUP_WATCH=true rollup -c rollup.config.mjs -w",
+    "test": "node --test tests/*.cjs",
+    "check": "tsc --noEmit && npm test && npm run build"
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "dashboard",
+    "custom-card"
+  ],
+  "description": "A Home Assistant dashboard card for composed, templated entity summaries.",
+  "dependencies": {
+    "lit": "^3.3.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "js-yaml": "^4.1.1",
+    "rollup": "^4.54.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HPaulson/dynamic-entity-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HPaulson/dynamic-entity-card/issues"
+  },
+  "homepage": "https://github.com/HPaulson/dynamic-entity-card#readme"
+}

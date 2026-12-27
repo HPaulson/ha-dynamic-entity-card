@@ -1,0 +1,19 @@
+type: custom:dynamic-entity-card
+layout: classic
+entity: sun.sun
+background_color: "{{ '#25483c' if is_state('sun.sun', 'above_horizon') else '#30254b' }}"
+picture:
+  src: /local/card-studio-scene-day.svg
+  border_width: "{{ 4 if is_state('sun.sun', 'above_horizon') else 2 }}"
+  border_color: "{{ '#ffc857' if is_state('sun.sun', 'above_horizon') else '#b7a5fa' }}"
+content_items:
+  - text: "{{ 'Daylight' if is_state('sun.sun', 'above_horizon') else 'Night watch' }}"
+    text_color: "{{ '#ffe4a4' if is_state('sun.sun', 'above_horizon') else '#d4c1ff' }}"
+    bold: "{{ is_state('sun.sun', 'above_horizon') }}"
+    font_family: Georgia, serif
+    font_size: "{{ 20 if is_state('sun.sun', 'above_horizon') else 18 }}"
+ticker:
+  text: "{{ 'Sun above horizon' if is_state('sun.sun', 'above_horizon') else 'Sun below horizon' }}"
+  background_color: "{{ '#124a50' if is_state('sun.sun', 'above_horizon') else '#402638' }}"
+  text_color: "#f0e5ff"
+  speed: 0

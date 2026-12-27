@@ -1,0 +1,44 @@
+type: custom:dynamic-entity-card
+layout: classic
+entity: sensor.solar_power
+background_color: "#173831"
+background_color_conditions:
+  - entity: sensor.solar_power
+    above: 5
+    color: "#24442d"
+default:
+  text_color: "#d8f6e7"
+content_items:
+  - text: ENERGY STUDIO
+    icon: mdi:solar-power
+    icon_color: "#ffd477"
+    text_color: "#ffd477"
+    font_family: monospace
+    font_size: 10pt
+    bold: true
+  - entity: sensor.solar_power
+    font_size: 24pt
+    bold: true
+    text_color: "#ffd477"
+  - text: kW solar output
+    font_size: 11pt
+    italic: true
+  - text: Exporting to grid
+    condition_entity: binary_sensor.grid_export
+    condition_state: "on"
+    icon: mdi:transmission-tower-export
+    background_color: "#245645"
+    text_color: "#94f2bb"
+    icon_color: "#94f2bb"
+  - text: Importing from grid
+    condition_entity: binary_sensor.grid_export
+    condition_state: "off"
+    icon: mdi:transmission-tower-import
+    text_color: "#ffcc85"
+ticker:
+  entity: sensor.home_battery
+  icon: mdi:battery-charging
+  background_color: "#285f4c"
+  text_color: "#baffd7"
+  font_size: 11pt
+  bold: true

@@ -1,0 +1,49 @@
+type: custom:dynamic-entity-card
+layout: classic
+entity: person.alex
+background_color: "#172b38"
+background_color_conditions:
+  - equals: home
+    color: "#15382f"
+  - equals: not_home
+    color: "#342849"
+picture:
+  entity: person.alex
+  background_color: "#263c51"
+  background_color_conditions:
+    - equals: home
+      color: "#43c59e"
+  border_color: "#879db7"
+  border_color_conditions:
+    - equals: home
+      color: "#9df4cf"
+content_items:
+  - text: HOUSEHOLD
+    font_family: monospace
+    font_size: 10pt
+    bold: true
+    text_color: "#9df4cf"
+  - template: "{{ state_attr('person.alex', 'friendly_name') or 'Alex' }}"
+    font_family: Georgia, serif
+    font_size: 22pt
+    bold: true
+    text_color: "#f0fff8"
+  - entity: person.alex
+    format: true
+    icon: mdi:account-check
+    background_color: "#214b3e"
+    text_color: "#9df4cf"
+    icon_color: "#9df4cf"
+    bold: true
+    italic_conditions:
+      - equals: not_home
+        italic: true
+ticker:
+  text: Home base
+  condition_entity: person.alex
+  condition_state: home
+  icon: mdi:home-heart
+  background_color: "#23664f"
+  text_color: "#d6ffeb"
+  font_size: 11pt
+  bold: true

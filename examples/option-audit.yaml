@@ -1,0 +1,278 @@
+title: Option audit
+path: option-audit
+type: sections
+max_columns: 3
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Modern and sizing
+      - type: custom:dynamic-entity-card
+        entity: sun.sun
+        name: Solar observatory
+        layout: modern
+        card_size: square
+        icon: mdi:white-balance-sunny
+        background_color: "#19334a"
+        picture:
+          src: /local/card-studio-scene-day.svg
+          size: 5rem
+          border_width: 3
+          border_color: "#ffc857"
+          background_color: "#19334a"
+        content_items:
+          - text: OBSERVATORY
+            font_family: monospace
+            font_size: 10pt
+            text_color: "#ffc857"
+      - type: custom:dynamic-entity-card
+        entity: sun.sun
+        name: Night watch
+        layout: modern
+        card_size: large
+        show_state: false
+        icon: mdi:weather-night
+        background_color: "#262049"
+        content_items:
+          - text: Violet observatory
+            italic: true
+            font_family: Georgia, serif
+            font_size: 17pt
+            text_color: "#e5d7ff"
+  - type: grid
+    cards:
+      - type: heading
+        heading: Layouts
+      - type: custom:dynamic-entity-card
+        layout: hero
+        card_size: wide
+        picture:
+          src: /local/card-studio-scene-day.svg
+        background_color: "#20324a"
+        content_items:
+          - text: Daybreak
+            font_family: Georgia, serif
+            font_size: 23pt
+            bold: true
+            text_color: "#ffe4a4"
+          - text: Wide artwork
+            icon: mdi:panorama
+            text_color: "#c5d8f0"
+      - type: custom:dynamic-entity-card
+        layout: centered
+        picture:
+          src: /local/card-studio-scene-night.svg
+          size: 6rem
+          border_color: "#b7a5fa"
+          border_width: 4
+        background_color: "#30254b"
+        content_items:
+          - text: Midnight
+            align: center
+            font_family: Georgia, serif
+            font_size: 20pt
+            text_color: "#eee6ff"
+          - text: Centered composition
+            align: center
+            italic: true
+            text_color: "#d4c1ff"
+      - type: custom:dynamic-entity-card
+        layout: compact
+        picture: /local/card-studio-scene-day.svg
+        background_color: "#194737"
+        content_items:
+          - text: Compact
+            icon: mdi:leaf
+            bold: true
+            text_color: "#b7f5d3"
+  - type: grid
+    cards:
+      - type: heading
+        heading: Conditional styles
+      - type: custom:dynamic-entity-card
+        layout: classic
+        entity: sun.sun
+        background_color: "#203247"
+        background_color_conditions:
+          - entity: sun.sun
+            equals: above_horizon
+            color: "#25483c"
+          - entity: sun.sun
+            color: "#33264b"
+        picture:
+          entity: sun.sun
+          src: /local/card-studio-scene-day.svg
+          template: "{{ '/local/card-studio-scene-day.svg' }}"
+          size: 4.5rem
+          border_width: 3
+          border_color_conditions:
+            - entity: sun.sun
+              color: "#f6c65b"
+          background_color_conditions:
+            - entity: sun.sun
+              color: "#567465"
+          picture_conditions:
+            - entity: sun.sun
+              equals: below_horizon
+              src: /local/card-studio-scene-night.svg
+        default:
+          entity: sun.sun
+          font_family: Georgia, serif
+          text_color: "#ffffff"
+          font_size: 15pt
+        content_items:
+          - text: Solar status
+            icon:
+              template: "{{ 'mdi:white-balance-sunny' }}"
+              icon_color: "#ffd166"
+            bold_conditions:
+              - entity: sun.sun
+                bold: true
+            align_conditions:
+              - entity: sun.sun
+                align: center
+            italic_conditions:
+              - entity: sun.sun
+                italic: true
+            font_size_conditions:
+              - entity: sun.sun
+                font_size: 19pt
+            text_color_conditions:
+              - entity: sun.sun
+                color: "#ffe4a4"
+            background_color_conditions:
+              - entity: sun.sun
+                color: "#334b60"
+            icon_color_conditions:
+              - entity: sun.sun
+                color: "#ffd166"
+          - template: "{{ states('sun.sun') | replace('_', ' ') | title }}"
+            align: right
+            visibility:
+              - condition: numeric_state
+                entity_id: sun.sun
+                attribute: elevation
+                above: -90
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity_id: sun.sun
+                    state: above_horizon
+                  - condition: state
+                    entity_id: sun.sun
+                    state: below_horizon
+      - type: custom:dynamic-entity-card
+        layout: classic
+        entity: sun.sun
+        card_background: "#402744"
+        border:
+          width: 60
+          thickness: 2
+          color: "#f49bc2"
+          color_conditions:
+            - entity: sun.sun
+              color: "#f49bc2"
+          visibility:
+            - condition: state
+              entity_id: sun.sun
+              state: [above_horizon, below_horizon]
+        picture: /local/card-studio-scene-night.svg
+        content_items:
+          - entity: sun.sun
+            attribute: elevation
+            type: number
+            font_size: 20pt
+            bold: true
+            text_color: "#f9c5dc"
+          - text: Legacy sizing
+            italic: true
+            text_color: "#f9c5dc"
+  - type: grid
+    cards:
+      - type: heading
+        heading: Ribbon motion
+      - type: custom:dynamic-entity-card
+        layout: classic
+        background_color: "#192b3d"
+        content_items:
+          - text: Left scroll
+            bold: true
+            text_color: "#b8e4ff"
+        ticker:
+          text: "Observatory report • Solar tracking is active • Long ribbon motion verification • Observatory report"
+          icon: mdi:radio-tower
+          icon_color: "#5eead4"
+          background_color: "#124a50"
+          text_color: "#bffbf0"
+          font_family: monospace
+          font_size: 13pt
+          bold: true
+          speed: 55
+          direction: left
+          visibility:
+            - condition: not
+              conditions:
+                - condition: state
+                  entity_id: sun.sun
+                  state: unavailable
+      - type: custom:dynamic-entity-card
+        layout: compact
+        background_color: "#402638"
+        content_items:
+          - text: Right scroll
+            text_color: "#ffe0f0"
+        ticker:
+          template: "{{ 'Reverse ribbon • A long message travels to the right • Reverse ribbon • A long message travels to the right' }}"
+          icon:
+            value: mdi:arrow-right-circle
+            icon_color: "#f9a8d4"
+          background_color_conditions:
+            - entity: sun.sun
+              color: "#66304c"
+          text_color_conditions:
+            - entity: sun.sun
+              color: "#ffe0f0"
+          font_size_conditions:
+            - entity: sun.sun
+              font_size: 14pt
+          bold_conditions:
+            - entity: sun.sun
+              bold: true
+          italic: true
+          speed: 80
+          direction: right
+      - type: custom:dynamic-entity-card
+        layout: classic
+        content_items:
+          - text: Static ribbon
+            icon: sun.sun
+        ticker:
+          entity: sun.sun
+          attribute: friendly_name
+          icon: mdi:check-circle
+          speed: 0
+          background_color: "#384a2f"
+          text_color: "#d9f99d"
+  - type: grid
+    cards:
+      - type: heading
+        heading: Inline HA templates
+      - type: custom:dynamic-entity-card
+        layout: classic
+        entity: sun.sun
+        background_color: "{{ '#25483c' if is_state('sun.sun', 'above_horizon') else '#30254b' }}"
+        picture:
+          src: /local/card-studio-scene-day.svg
+          border_width: "{{ 4 if is_state('sun.sun', 'above_horizon') else 2 }}"
+          border_color: "{{ '#ffc857' if is_state('sun.sun', 'above_horizon') else '#b7a5fa' }}"
+        content_items:
+          - text: "{{ 'Daylight' if is_state('sun.sun', 'above_horizon') else 'Night watch' }}"
+            text_color: "{{ '#ffe4a4' if is_state('sun.sun', 'above_horizon') else '#d4c1ff' }}"
+            bold: "{{ is_state('sun.sun', 'above_horizon') }}"
+            font_family: Georgia, serif
+            font_size: "{{ 20 if is_state('sun.sun', 'above_horizon') else 18 }}"
+        ticker:
+          text: "{{ 'Sun above horizon' if is_state('sun.sun', 'above_horizon') else 'Sun below horizon' }}"
+          background_color: "{{ '#124a50' if is_state('sun.sun', 'above_horizon') else '#402638' }}"
+          text_color: "#f0e5ff"
+          speed: 0
