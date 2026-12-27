@@ -17,6 +17,6 @@ Color fields support a color picker and CSS or Jinja text. Bold, italic, alignme
 
 ## Advanced YAML
 
-Nested logical conditions, ordered style overrides, legacy fields and service data remain available in the code editor. Visual edits preserve fields the editor does not expose. When a conditional style overrides a fixed value, change its rule in YAML.
+Nested logical conditions, ordered style overrides, additional fields and service data remain available in the code editor. Visual edits preserve fields the editor does not expose. When a conditional style overrides a fixed value, change its rule in YAML.
 
 See the [YAML reference](yaml-reference.md) and [example gallery](../examples/README.md) for details.

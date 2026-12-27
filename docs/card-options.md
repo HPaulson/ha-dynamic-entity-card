@@ -1,6 +1,6 @@
 # Card options and examples
 
-See the [complete YAML reference](yaml-reference.md) for every field and compatibility alias.
+See the [complete YAML reference](yaml-reference.md) for the available fields.
 
 ## Layout and card options
 
@@ -30,7 +30,7 @@ A `picture` object accepts `entity`, `attribute` (defaults to `entity_picture`),
 
 ### Sizing
 
-Set `picture.size` to a CSS length such as `5rem` or a number of pixels to control the portrait diameter. The legacy `border.width` also sets the portrait diameter. Use `picture.border_width` or `border.thickness` for the frame thickness. Hero images use the available card width and the `--dynamic-entity-card-hero-ratio` aspect ratio (default `2.8 / 1`).
+Set `picture.size` to a CSS length such as `5rem` or a number of pixels to control the portrait diameter. Use `picture.border_width` or `border.thickness` for the frame thickness. Hero images use the available card width and the `--dynamic-entity-card-hero-ratio` aspect ratio (default `2.8 / 1`).
 
 The ticker measures its available width after the icon and padding. Short messages are centered. Long messages repeat in a continuous track. `speed` is in CSS pixels per second, with zero disabling motion. The ticker respects reduced-motion preferences and pauses on hover. Adjust `--dynamic-entity-card-ticker-gap`, `--dynamic-entity-card-ticker-size` and `--dynamic-entity-card-img-size` in your theme as needed.
 
@@ -70,7 +70,7 @@ text_color_conditions:
 
 Use `equals` for a state or value, or `above` and `below` for strict numeric bounds. `entity` overrides the context entity; `attribute` selects an attribute instead of state. The first matching entry wins.
 
-For visibility, use an HA-style `visibility` list on a picture, border, content row or ticker. The list is combined with AND. State, numeric state, logical, user and template conditions are supported. See the [reference](yaml-reference.md#visibility) for examples and legacy `condition_*` fields.
+For visibility, use an HA-style `visibility` list on a picture, border, content row or ticker. The list is combined with AND. State, numeric state, logical, user and template conditions are supported. See the [reference](yaml-reference.md#visibility) for examples.
 
 ### Templates
 
