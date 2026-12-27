@@ -1,5 +1,5 @@
-title: Option audit
-path: option-audit
+title: Layouts and ribbons
+path: layout-and-ribbons
 type: sections
 max_columns: 3
 sections:
@@ -184,7 +184,7 @@ sections:
             font_size: 20pt
             bold: true
             text_color: "#f9c5dc"
-          - text: Legacy sizing
+          - text: Portrait sizing
             italic: true
             text_color: "#f9c5dc"
   - type: grid

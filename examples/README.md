@@ -90,7 +90,7 @@ A sun-aware panel uses HA Jinja for its text, colors, border and ribbon.
 
 ## Layouts and ribbons
 
-The [layout and ribbon YAML](option-audit.yaml) includes sizing, conditional
+The [layout and ribbon YAML](layout-and-ribbons.yaml) includes sizing, conditional
 styles, visibility and ribbon directions.
 
 ### Modern layout

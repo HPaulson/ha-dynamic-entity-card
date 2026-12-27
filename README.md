@@ -94,8 +94,7 @@ per second and `direction` to `left` or `right`. A speed of zero keeps the
 message still. The ribbon respects reduced-motion preferences and pauses on
 hover.
 
-[View the option audit YAML](examples/option-audit.yaml) for ribbon and layout
-examples.
+[View the layout and ribbon YAML](examples/layout-and-ribbons.yaml).
 
 ### Templates and conditional styles
 
