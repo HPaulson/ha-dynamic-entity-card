@@ -59,3 +59,12 @@ test("masonry estimates account for hero, centered and ribbon layouts", () => {
   card.setConfig({ layout: "centered", picture: "/art.png", ticker: { text: "Status" } });
   assert.ok(card.getCardSize() >= 4);
 });
+
+test("picker uses an available entity or a self-contained preview", () => {
+  assert.equal(window.customCards.find(card => card.type === "dynamic-entity-card").preview, true);
+  assert.equal(DynamicEntityCard.getStubConfig({states:{"person.alex":{state:"home"}}}, ["person.alex"]).entity, "person.alex");
+  const stub = DynamicEntityCard.getStubConfig();
+  assert.ok(stub.content_items.length && stub.ticker.text);
+  const card = new DynamicEntityCard();
+  card.setConfig(stub);
+});
