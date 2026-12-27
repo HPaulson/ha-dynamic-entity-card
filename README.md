@@ -5,15 +5,9 @@ entities, artwork, styled text and a status ribbon into a single card. Choose
 a layout in the visual editor and use Home Assistant templates to make the
 design respond to your home.
 
-The examples below were rendered in Home Assistant with sample values.
+![Nightfall card with a crescent moon and mountain scene](examples/screenshots/09-picture-scenes.jpg)
 
-| Saint of the day | Electric vehicle |
-| --- | --- |
-| <img src="examples/screenshots/03-saint.jpg" alt="Artwork-led Saint Stephen card in warm gold tones" width="440"> | <img src="examples/screenshots/02-ev.jpg" alt="Blue EV console with battery level and charging ribbon" width="440"> |
-| [View YAML](examples/showcase/03-saint.yaml) | [View YAML](examples/showcase/02-ev.yaml) |
-| Solar production | Picture scenes |
-| <img src="examples/screenshots/04-solar.jpg" alt="Green solar card with large power reading and battery ribbon" width="440"> | <img src="examples/screenshots/09-picture-scenes.jpg" alt="Night scene artwork with violet typography" width="440"> |
-| [View YAML](examples/showcase/04-solar.yaml) | [View YAML](examples/showcase/09-picture-scenes.yaml) |
+[Picture scenes YAML](examples/showcase/09-picture-scenes.yaml)
 
 ## What you can do
 
@@ -78,24 +72,22 @@ See the [visual editor guide](docs/visual-editor.md) for the available controls.
 
 ## Dashboard examples
 
-Browse the [full example gallery](examples/README.md) for screenshots and
-copyable YAML. Replace the example entity IDs with your own. Picture scenes
-also need the [sample artwork](examples/assets/) copied to Home Assistant's
-`www` directory as described in the gallery.
+### Solar production
 
-### Everyday summaries
+![Solar power and grid status with a battery ribbon](examples/screenshots/04-solar.jpg)
 
-| Presence | Laundry |
-| --- | --- |
-| <img src="examples/screenshots/01-presence.jpg" alt="Green presence card with avatar and home status" width="440"> | <img src="examples/screenshots/06-laundry.jpg" alt="Lavender laundry card with washing status and ribbon" width="440"> |
-| [View YAML](examples/showcase/01-presence.yaml) | [View YAML](examples/showcase/06-laundry.yaml) |
-| Server monitor | Reading room |
-| <img src="examples/screenshots/05-server.jpg" alt="Dark server monitor with CPU and maintenance status" width="440"> | <img src="examples/screenshots/08-reading-room.jpg" alt="Purple reading room with elapsed time and quiet-hours ribbon" width="440"> |
-| [View YAML](examples/showcase/05-server.yaml) | [View YAML](examples/showcase/08-reading-room.yaml) |
+[View YAML](examples/showcase/04-solar.yaml)
+
+### Saint of the day
+
+![Saint Stephen card with artwork, celebration and season ribbon](examples/screenshots/03-saint.jpg)
+
+[View YAML](examples/showcase/03-saint.yaml) · [Artwork credit](examples/README.md#saint-of-the-day)
+
+Browse the [full example gallery](examples/README.md) for presence, laundry,
+weather, server monitoring and picture scenes.
 
 ### Scrolling ribbons
-
-![Animated status ribbon scrolling across a card in Home Assistant](examples/screenshots/12-audit-ticker.gif)
 
 Long messages scroll within the available width. Set `speed` in CSS pixels
 per second and `direction` to `left` or `right`. A speed of zero keeps the
@@ -135,23 +127,11 @@ and [the template reference](docs/yaml-reference.md#inline-templates).
 Use the [card options guide](docs/card-options.md) for layouts, pictures,
 sizing, rows, ribbons, conditions and tap actions. The
 [complete YAML reference](docs/yaml-reference.md) lists every supported field
-and compatibility alias.
+and supported option.
 
 The visual editor preserves additional YAML fields. Use the code editor for
 nested logical conditions, ordered style overrides and advanced action data.
 
-## Existing Person Card configurations
-
-Existing `custom:ha-person-card` configurations remain supported. After
-installing Dynamic Entity Card, remove the old card resource from
-**Settings → Dashboards → Resources** and reload the browser. Keep one card
-resource registered to avoid loading both versions.
-
-You can keep your existing YAML or change its type to
-`custom:dynamic-entity-card`. Existing `--ha-person-card-*` CSS variables
-remain available as fallbacks for `--dynamic-entity-card-*`.
-
 ## Development
 
 Run `npm ci` and `npm run check` to type-check, test and build the card.
-See the [release guide](RELEASING.md) for the release workflow.

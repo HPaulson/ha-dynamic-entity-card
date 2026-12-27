@@ -26,7 +26,6 @@ content_items:
             value_template: "{{ is_state('input_boolean.show_solar', 'on') }}"
 ```
 
-Legacy condition_* fields remain supported. When both forms are present, visibility must pass and the legacy rule must pass. A legacy condition_template replaces the other legacy checks. Template results true, 1, yes and on count as true.
 
 Style and picture condition lists are evaluated in order. The first matching entry wins. An entry without comparison fields matches any available value. Specify entity to override the context entity and attribute to read an attribute. When no value matches, the static setting is used.
 
@@ -38,13 +37,8 @@ Style and picture condition lists are evaluated in order. The first matching ent
 | --- | --- | --- |
 | `entity` | `string` | Entity ID used as the value or comparison context. See the section for its role. |
 | `picture` | `string \| PictureConfig` | Image entity ID, URL, local path, or picture configuration. |
-| `picture_background` | `string` | Legacy picture background color. Prefer picture.background_color. |
-| `picture_background_conditions` | `ColorCondition[]` | Legacy picture background overrides. |
 | `background_color` | `string` | CSS background color. |
 | `background_color_conditions` | `ColorCondition[]` | Ordered color overrides for the background. |
-| `card_background` | `string` | Legacy alias for background_color. |
-| `card_background_conditions` | `ColorCondition[]` | Legacy alias for background_color_conditions. |
-| `border` | `BorderConfig` | Legacy picture border configuration. |
 | `border_color` | `string` | Picture border color. |
 | `card_size` | `"square" \| "wide" \| "large"` | Section grid size. Square requests six columns; wide and large request twelve. |
 | `layout` | `"modern" \| "classic" \| "hero" \| "centered" \| "compact"` | Card layout. Modern includes the entity name and state. |
@@ -76,8 +70,6 @@ Style and picture condition lists are evaluated in order. The first matching ent
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `width` | `string \| number` | Legacy portrait diameter. Prefer picture.size. |
-| `thickness` | `string \| number` | Legacy border thickness. Prefer picture.border_width. |
 | `entity` | `string` | Entity ID used as the value or comparison context. See the section for its role. |
 | `color` | `string` | Border color or the color to apply when a color condition matches. |
 | `color_conditions` | `ColorCondition[]` | Ordered border-color overrides. |
@@ -174,9 +166,7 @@ Style and picture condition lists are evaluated in order. The first matching ent
 | `navigation_path` | `string` | Dashboard path for navigate. |
 | `url_path` | `string` | URL for url. |
 | `perform_action` | `string` | Domain and service name for perform-action. |
-| `service` | `string` | Legacy service name for call-service. |
 | `data` | `Record<string, unknown>` | Service data for a service action. |
-| `service_data` | `Record<string, unknown>` | Legacy alias for data. |
 | `target` | `Record<string, unknown>` | Home Assistant service target. |
 
 ### BaseConditional
@@ -184,13 +174,6 @@ Style and picture condition lists are evaluated in order. The first matching ent
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `visibility` | `VisibilityCondition[]` | HA-style conditions combined with AND. See visibility below. |
-| `condition_entity` | `string` | Legacy visibility entity. |
-| `condition_attribute` | `string` | Legacy visibility attribute. |
-| `condition_state` | `string \| string[]` | Legacy allowed state or list of states. |
-| `condition_not_state` | `string \| string[]` | Legacy excluded state or list of states. |
-| `condition_above` | `number` | Legacy exclusive numeric lower bound. |
-| `condition_below` | `number` | Legacy exclusive numeric upper bound. |
-| `condition_template` | `string` | Legacy Jinja visibility override. Prefer visibility with a template condition. |
 
 ### ColorCondition
 

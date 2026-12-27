@@ -108,7 +108,6 @@ content_items:
             value_template: "{{ is_state('input_boolean.show_solar', 'on') }}"
 \`\`\`
 
-Legacy condition_* fields remain supported. When both forms are present, visibility must pass and the legacy rule must pass. A legacy condition_template replaces the other legacy checks. Template results true, 1, yes and on count as true.
 
 Style and picture condition lists are evaluated in order. The first matching entry wins. An entry without comparison fields matches any available value. Specify entity to override the context entity and attribute to read an attribute. When no value matches, the static setting is used.
 
@@ -125,6 +124,7 @@ for (const name of names) {
     const key = prop.name.getText(file);
     const description = descriptions[key];
     if (!description) throw Error("Missing description for " + name + "." + key);
+    if (description.startsWith("Legacy ")) continue;
     const type = prop.type.getText(file).replace(/\|/g, "\\|");
     out += "| `" + key + "` | `" + type + "` | " + description + " |\n";
   }

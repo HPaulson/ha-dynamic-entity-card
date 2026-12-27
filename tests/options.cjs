@@ -25,7 +25,7 @@ const visibility = [{ condition: "numeric_state", entity: "sensor.level", above:
   ] }, { condition: "not", conditions: [{ condition: "template", value_template: "{{ no }}" }] },
   { condition: "user", users: ["owner"] }];
 
-test("reference stays in sync with every declared field", () => {
+test("reference stays in sync with documented fields", () => {
   execFileSync(process.execPath, ["scripts/generate-yaml-reference.cjs", "--check"]);
 });
 test("HA visibility supports nested logic, attributes, users and templates", () => {
