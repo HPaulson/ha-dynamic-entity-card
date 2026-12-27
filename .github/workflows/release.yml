@@ -1,30 +1,59 @@
-name: Publish card release
+name: Publish release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify stable tag on main
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch origin main --no-tags
+          git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run check
-      - name: Verify release version
+      - name: Validate version and build
         run: |
-          version="$(node -p "require('./package.json').version")"
-          test "$GITHUB_REF_NAME" = "v$version"
-      - name: Publish built card
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          npm ci
+          npm run check
+          cp dist/dynamic-entity-card.js "$RUNNER_TEMP/dynamic-entity-card.js"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-asset
+          path: ${{ runner.temp }}/dynamic-entity-card.js
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-asset
+          path: release
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/dynamic-entity-card.js \
-            --verify-tag --title "Dynamic Entity Card $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
+          gh release create "$GITHUB_REF_NAME" "release/dynamic-entity-card.js" --verify-tag --title "Dynamic Entity Card $GITHUB_REF_NAME" --generate-notes
